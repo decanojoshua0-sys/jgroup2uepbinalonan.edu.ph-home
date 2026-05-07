@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - University of Eastern Pangasinan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: maroon; color: white; }
+
+    header { background-color: #6b0000; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.4); position: sticky; top: 0; z-index: 1000; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.3s; }
+    nav a:hover, nav a.active { color: #ffd0d0; }
+    .nav-divider { color: rgba(255,255,255,0.4); margin: 0 5px; }
+    .enroll-btn { background-color: white !important; color: maroon !important; padding: 10px 25px; border-radius: 30px; font-weight: 700; text-decoration: none; margin-left: 10px; transition: transform 0.2s; }
+    .enroll-btn:hover { transform: translateY(-2px); }
+
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content { display: none; position: absolute; background-color: white; min-width: 300px; box-shadow: 0px 10px 30px rgba(0,0,0,0.3); z-index: 10000; top: 100%; left: 0; border-radius: 10px; padding: 10px; padding-top: 8px; }
+    .dropdown-content a { color: #333 !important; padding: 12px 18px; text-decoration: none; display: block; margin-bottom: 5px; border-radius: 6px; font-size: 13px; font-weight: 500; transition: all 0.3s ease; background-color: #f8f9fa; border-left: 4px solid transparent; }
+    .dropdown-content a:last-child { margin-bottom: 0; }
+    .dropdown-content a:hover { background-color: #f1f1f1; color: maroon !important; border-left: 4px solid maroon; transform: translateX(5px); }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .about-hero { padding: 70px 8%; background-color: #8b0000; }
+    .about-text h2 { color: white; font-size: 2.5em; margin-bottom: 25px; letter-spacing: -1px; }
+    .about-text p { line-height: 1.9; color: rgba(255,255,255,0.85); font-size: 1em; margin-bottom: 18px; }
+
+    .facilities-section { padding: 70px 5%; background-color: #7a0000; text-align: center; }
+    .facilities-section h2 { color: white; font-size: 2em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .facilities-section > p { color: rgba(255,255,255,0.7); margin-bottom: 40px; }
+    .facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .facility-card { position: relative; height: 280px; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+    .facility-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .facility-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; text-align: left; }
+    .facility-overlay h3 { margin: 0; font-size: 1.05em; text-transform: uppercase; font-weight: 700; }
+    .facility-card:hover .facility-img { transform: scale(1.08); }
+    @media (max-width: 900px) { .facilities-grid { grid-template-columns: 1fr; } .facility-card { height: 250px; } }
+
+    .vmgo-section { padding: 70px 8%; background-color: #6b0000; text-align: center; }
+    .vmgo-section h2 { color: white; font-size: 2em; margin-bottom: 40px; }
+    .vmgo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    .vmgo-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 35px; border-radius: 15px; transition: transform 0.3s, background 0.3s; text-align: left; }
+    .vmgo-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.15); }
+    .vmgo-card h3 { color: white; font-size: 1.4em; margin-bottom: 18px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px; }
+    .vmgo-card p { line-height: 1.8; color: rgba(255,255,255,0.85); font-size: 0.95em; }
+
+    .video-section { 
+      padding: 80px 8%; 
+      background-color: #5a0000; /* A deeper maroon for a cinematic feel */
+      text-align: center; 
+    }
+    .video-section h2 { 
+      color: white; 
+      font-size: 2.2em; 
+      margin-bottom: 15px; 
+      letter-spacing: 1px;
+    }
+    .video-section p {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 40px;
+      font-size: 1.1em;
+    }
+    .video-wrapper { 
+      max-width: 900px; 
+      margin: 0 auto; 
+      border-radius: 16px; 
+      overflow: hidden; 
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6); 
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    /* This ensures the video automatically resizes on mobile phones */
+    .video-wrapper video, .video-wrapper iframe { 
+      width: 100%; 
+      height: auto; 
+      aspect-ratio: 16 / 9; /* Keeps the standard widescreen format */
+      display: block; 
+      border: none;
+    }
+
+    footer { background-color: #3d0000; color: #ddd; display: flex; justify-content: space-around; flex-wrap: wrap; padding: 60px 5%; font-size: 14px; gap: 30px; }
+    footer h4 { color: white; font-size: 15px; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1px; }
+    footer a { color: #ddd; text-decoration: none; transition: color 0.3s; }
+    footer a:hover { color: white; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 10px; }
+    footer p { color: #ddd; line-height: 1.6; margin: 0 0 8px 0; }
+    .footer-bottom { background-color: #2a0000; text-align: center; padding: 20px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="LOGO.jpg" alt="UEP" style="height: 40px;"></div>
+    <nav>
+      <a href="FINAL_ACTIVITY_1.html">HOME</a>
+      <span class="nav-divider">|</span>
+      <a href="about.html" class="active">ABOUT</a>
+      <span class="nav-divider">|</span>
+      <a href="news.html">NEWS</a>
+      <span class="nav-divider">|</span>
+      <div class="dropdown">
+        <a href="course.html">COURSE ▼</a>
+        <div class="dropdown-content">
+          <a href="course.html" style="background: maroon; color: white !important; border-left-color: transparent;">View All Courses</a>
+          <a href="BSEDUC.html">Bachelor of Science in Education</a>
+          <a href="BSHM.html">Bachelor of Science in Hospitality Management</a>
+          <a href="BSCRIM.html">Bachelor of Science in Criminology</a>
+          <a href="BSAD.html">Bachelor of Science in Business Administration</a>
+          <a href="BSIT.html">Bachelor of Science in Information Technology</a>
+          <a href="BSMW.html">Bachelor of Science in Midwifery</a>
+          <a href="BSA.html">Bachelor of Science in Accountancy</a>
+          <a href="BAIS.html">Bachelor of Science in Accounting Information System</a>
+          <a href="BSCE.html">Bachelor of Science in Civil Engineering</a>
+        </div>
+      </div>
+      <span class="nav-divider">|</span>
+      <a href="contact.html">CONTACT US</a>
+      <a href="enroll.html" class="enroll-btn">ENROLL NOW</a>
+    </nav>
+  </header>
+
+  <section class="video-section">
+    <h2>Take a Campus Tour</h2>
+    <p>See what life is like at the University of Eastern Pangasinan.</p>
+    
+    <div class="video-wrapper">
+      <!-- Replace 'campus-tour.mp4' with your actual video file name -->
+      <video controls poster="c:\Users\hp\Downloads\logo.jpg">
+        <source src="video uep.mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <section class="about-hero">
+    <div class="about-text">
+      <h2>Overview</h2>
+      <p>The University of Eastern Pangasinan (UEP) stands as the first institution of higher education in the municipality of Binalonan and the second in the province of Pangasinan to implement a public-private partnership model. Under this framework, the government provides substantial financial support, while private entities oversee the university's operations. The establishment of UEP in 2005 was inspired by a dissertation authored by its founding president, Dr. Ramon V. Guico III, which envisioned the creation of a world-class institution committed to delivering quality education grounded in best practices, accessible to students regardless of their social, cultural, or financial background.</p>
+      <p>From its humble beginnings in a modest structure within the old public market, UEP has evolved into a prominent academic institution strategically located along MacArthur Highway in Barangay Canarvacanan, set against the pastoral landscape of Binalonan. The inauguration of the first of its three envisioned towers in July 2012 marked a significant milestone in its development. This facility houses key academic departments, including Criminology, Hospitality Management, Business Administration, Elementary and Secondary Education, Midwifery, and Information Technology.</p>
+      <p>Envisioned as a leading center of learning in Pangasinan, UEP fosters a diverse and inclusive academic community. The institution is dedicated to providing students with opportunities to explore their interests, participate in extracurricular activities, build meaningful relationships, and achieve holistic personal development. Today, UEP continues to attract students from Binalonan and neighboring municipalities, offering accessible yet high-quality education delivered by a faculty composed of highly qualified and experienced professionals in their respective fields.</p>
+    </div>
+  </section>
+
+  <section class="facilities-section">
+    <h2>Our Facilities</h2>
+    <p>World-class infrastructure designed to support academic excellence and student life.</p>
+    <div class="facilities-grid">
+      <div class="facility-card"><img src="F1.jpg" alt="Chemistry Laboratory" class="facility-img"><div class="facility-overlay"><h3>Chemistry Laboratory</h3></div></div>
+      <div class="facility-card"><img src="f2 copy.jpg" alt="Computer Laboratory" class="facility-img"><div class="facility-overlay"><h3>Computer Laboratory</h3></div></div>
+      <div class="facility-card"><img src="F4.jpg" alt="HM Storage / Beverage & Materials Shelf" class="facility-img"><div class="facility-overlay"><h3>HM Storage / Beverage & Materials Shelf</h3></div></div>
+      <div class="facility-card"><img src="F3.jpg" alt="Midwifery Skills Laboratory " class="facility-img"><div class="facility-overlay"><h3>Midwifery Skills Laboratory</h3></div></div>    
+      <div class="facility-card"><img src="F5.jpg" alt="Clinic / Medical Room" class="facility-img"><div class="facility-overlay"><h3>Clinic / Medical Room</h3></div></div>
+      <div class="facility-card"><img src="F6.jpg" alt="Microscope Laboratory" class="facility-img"><div class="facility-overlay"><h3>Microscope Laboratory</h3></div></div>
+    </div>
+  </section>
+
+  <section class="vmgo-section">
+    <h2>Our Foundations</h2>
+    <div class="vmgo-grid">
+      <div class="vmgo-card">
+        <h3>VISION</h3>
+        <p>The University of Eastern Pangasinan is the university of first choice for quality education and community service.</p>
+      </div>
+      <div class="vmgo-card">
+        <h3>MISSION</h3>
+        <p>University of Eastern Pangasinan is dedicated to producing highly competent and morally responsible UEPians through innovation, industry-focused education, sustainable research, and values-based curriculum. We commit to shaping ethical trailblazers bringing our principle-centered culture defining our values of Maka-Diyos, Marunong, and Malinis.</p>
+      </div>
+      <div class="vmgo-card">
+        <h3>CORE VALUES</h3>
+        <p><strong>Uprightness</strong> — Acting with integrity and honesty in all endeavors.<br><br>
+           <strong>Excellence</strong> — Striving for the highest standards in education and service.<br><br>
+           <strong>Passion</strong> — Pursuing goals with dedication and wholehearted commitment.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="FINAL_ACTIVITY_1.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="course.html">Courses</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Location</h4>
+      <p>MacArthur Highway, Barangay Canarvacanan</p>
+      <p>Binalonan, Pangasinan, Philippines</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Email: info@uepbinalonan.edu.ph</p>
+      <p>Phone: (075) 123-4567</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>&copy; 2026 University of Eastern Pangasinan | Binalonan, Pangasinan</p>
+  </div>
+</body>
+</html>

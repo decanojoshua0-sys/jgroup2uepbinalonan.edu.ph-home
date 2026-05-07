@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News - University of Eastern Pangasinan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: maroon; color: white; }
+
+    header { background-color: #6b0000; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.4); position: sticky; top: 0; z-index: 1000; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.3s; }
+    nav a:hover, nav a.active { color: #ffd0d0; }
+    .nav-divider { color: rgba(255,255,255,0.4); margin: 0 5px; }
+    .enroll-btn { background-color: white !important; color: maroon !important; padding: 10px 25px; border-radius: 30px; font-weight: 700; text-decoration: none; margin-left: 10px; transition: transform 0.2s; }
+    .enroll-btn:hover { transform: translateY(-2px); }
+
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content { display: none; position: absolute; background-color: white; min-width: 300px; box-shadow: 0px 10px 30px rgba(0,0,0,0.3); z-index: 10000; top: 100%; left: 0; border-radius: 10px; padding: 10px; padding-top: 8px; }
+    .dropdown-content a { color: #333 !important; padding: 12px 18px; text-decoration: none; display: block; margin-bottom: 5px; border-radius: 6px; font-size: 13px; font-weight: 500; transition: all 0.3s ease; background-color: #f8f9fa; border-left: 4px solid transparent; }
+    .dropdown-content a:last-child { margin-bottom: 0; }
+    .dropdown-content a:hover { background-color: #f1f1f1; color: maroon !important; border-left: 4px solid maroon; transform: translateX(5px); }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .page-header { background-color: #6b0000; color: white; text-align: center; padding: 70px 20px; }
+    .page-header h1 { font-size: 2.8em; margin-bottom: 10px; letter-spacing: -1px; }
+    .page-header p { color: rgba(255,255,255,0.75); font-size: 1.1em; }
+
+    .news-section { max-width: 1200px; margin: 60px auto; padding: 0 20px 60px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+    .news-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; overflow: hidden; transition: transform 0.3s ease, background 0.3s ease; }
+    .news-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.16); }
+
+    .news-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+
+    .news-content { padding: 25px; }
+    .news-content h3 { color: white; font-size: 1.15em; margin-bottom: 12px; line-height: 1.4; }
+    .news-content p { color: rgba(255,255,255,0.75); font-size: 0.9em; line-height: 1.7; }
+
+    footer { background-color: #3d0000; color: #ddd; display: flex; justify-content: space-around; flex-wrap: wrap; padding: 60px 5%; font-size: 14px; gap: 30px; }
+    footer h4 { color: white; font-size: 15px; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1px; }
+    footer a { color: #ddd; text-decoration: none; }
+    footer a:hover { color: white; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 10px; }
+    footer p { color: #ddd; line-height: 1.6; margin: 0 0 8px 0; }
+    .footer-bottom { background-color: #2a0000; text-align: center; padding: 20px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="LOGO.jpg" alt="UEP Logo" style="height: 50px; width: auto;"></div>
+    <nav>
+      <a href="FINAL_ACTIVITY_1.html">HOME</a>
+      <span class="nav-divider">|</span>
+      <a href="about.html">ABOUT</a>
+      <span class="nav-divider">|</span>
+      <a href="news.html" class="active">NEWS</a>
+      <span class="nav-divider">|</span>
+      <div class="dropdown">
+        <a href="course.html">COURSE ▼</a>
+        <div class="dropdown-content">
+          <a href="course.html" style="background: maroon; color: white !important; border-left-color: transparent;">View All Courses</a>
+          <a href="BSEDUC.html">Bachelor of Science in Education</a>
+          <a href="BSHM.html">Bachelor of Science in Hospitality Management</a>
+          <a href="BSCRIM.html">Bachelor of Science in Criminology</a>
+          <a href="BSAD.html">Bachelor of Science in Business Administration</a>
+          <a href="BSIT.html">Bachelor of Science in Information Technology</a>
+          <a href="BSMW.html">Bachelor of Science in Midwifery</a>
+          <a href="BSA.html">Bachelor of Science in Accountancy</a>
+          <a href="BAIS.html">Bachelor of Science in Accounting Information System</a>
+          <a href="BSCE.html">Bachelor of Science in Civil Engineering</a>
+        </div>
+      </div>
+      <span class="nav-divider">|</span>
+      <a href="contact.html">CONTACT US</a>
+      <a href="enroll.html" class="enroll-btn">ENROLL NOW</a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>LATEST NEWS</h1>
+    <p>Stay updated with the latest happenings at UEP</p>
+  </section>
+
+  <section class="news-section">
+    <div class="news-card">
+      <img src="NEWS1.jpg" alt="MATHTEX 2026" class="news-img">
+      <div class="news-content">
+        <h3>UEP Faculty Join MATHTEX 2026 Algebra Training</h3>
+        <p>UEP faculty members participate in MATHTEX 2026 Algebra Training at UPLB to improve their teaching strategies and enhance student learning outcomes.</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="NEWS2.jpg" alt="CHED RAISE 2026" class="news-img">
+      <div class="news-content">
+        <h3>UEP-CIT Joins CHED RAISE 2026 National Summit on AI in Higher Education</h3>
+        <p>The University of Eastern Pangasinan – College of Information Technology (UEP-CIT) participated in the CHED Responding through AI for Societal Empowerment (RAISE) 2026 National Summit held at the Iloilo Convention Center.</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="NEWS3.jpg" alt="LCUAA National Games" class="news-img">
+      <div class="news-content">
+        <h3>UEP to Host 2026 LCUAA National Games</h3>
+        <p>The University of Eastern Pangasinan (UEP) will host the 2026 LCUAA National Games after signing a Memorandum of Understanding with the Local Colleges and Universities Athletic Association (LCUAA).</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="FINAL_ACTIVITY_1.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="course.html">Courses</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <p>Email: info@uep.edu.ph</p>
+      <p>Phone: (075) 123-4567</p>
+    </div>
+    <div>
+      <h4>Social Media</h4>
+      <p>Facebook</p>
+      <p>Twitter</p>
+      <p>Instagram</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>&copy; 2026 University of Eastern Pangasinan | Binalonan, Pangasinan</p>
+  </div>
+</body>
+</html>

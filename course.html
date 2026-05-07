@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Programs - University of Eastern Pangasinan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: maroon; color: white; }
+
+    header { background-color: #6b0000; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.4); position: sticky; top: 0; z-index: 1000; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.3s; }
+    nav a:hover, nav a.active { color: #ffd0d0; }
+    .nav-divider { color: rgba(255,255,255,0.4); margin: 0 5px; }
+    .enroll-btn { background-color: white !important; color: maroon !important; padding: 10px 25px; border-radius: 30px; font-weight: 700; text-decoration: none; margin-left: 10px; transition: transform 0.2s; }
+    .enroll-btn:hover { transform: translateY(-2px); }
+
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content { display: none; position: absolute; background-color: white; min-width: 300px; box-shadow: 0px 10px 30px rgba(0,0,0,0.3); z-index: 10000; top: 100%; left: 0; border-radius: 10px; padding: 10px; padding-top: 8px; }
+    .dropdown-content a { color: #333 !important; padding: 12px 18px; text-decoration: none; display: block; margin-bottom: 5px; border-radius: 6px; font-size: 13px; font-weight: 500; transition: all 0.3s ease; background-color: #f8f9fa; border-left: 4px solid transparent; }
+    .dropdown-content a:last-child { margin-bottom: 0; }
+    .dropdown-content a:hover { background-color: #f1f1f1; color: maroon !important; border-left: 4px solid maroon; transform: translateX(5px); }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .page-header { background-color: #6b0000; color: white; text-align: center; padding: 80px 20px; }
+    .page-header h1 { font-size: 3em; margin: 0 0 10px 0; letter-spacing: -1px; }
+    .page-header p { color: rgba(255,255,255,0.75); font-size: 1.1em; }
+
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 60px auto; padding: 0 20px 60px 20px; }
+
+    .course-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; overflow: hidden; transition: transform 0.3s ease, background 0.3s ease; text-decoration: none; color: white; display: block; }
+    .course-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.18); }
+
+    .card-content { padding: 30px; }
+    .card-content h3 { color: white; margin: 0 0 12px 0; font-size: 1.25em; line-height: 1.3; }
+    .card-content p { color: rgba(255,255,255,0.75); font-size: 0.92em; line-height: 1.7; margin: 0; }
+
+    /* --- COURSE CARD IMAGES --- */
+    .card-img {
+      width: 100%;
+      height: 180px; /* You can make this taller or shorter if you want */
+      object-fit: cover; /* Keeps the images from looking stretched or squished */
+      display: block;
+      border-bottom: 1px solid rgba(255,255,255,0.1); /* Subtle line between image and text */
+    }
+
+    .course-card { 
+      background: rgba(255,255,255,0.1); 
+      border: 1px solid rgba(255,255,255,0.2); 
+      border-radius: 14px; 
+      overflow: hidden; /* This keeps the image perfectly inside the rounded corners */
+      transition: transform 0.3s ease, background 0.3s ease; 
+      text-decoration: none; 
+      color: white; 
+      display: block; 
+    }
+
+    footer { background-color: #3d0000; color: #ddd; display: flex; justify-content: space-around; flex-wrap: wrap; padding: 60px 5%; font-size: 14px; gap: 30px; }
+    footer h4 { color: white; font-size: 15px; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1px; }
+    footer a { color: #ddd; text-decoration: none; }
+    footer a:hover { color: white; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 10px; }
+    footer p { color: #ddd; line-height: 1.6; margin: 0 0 8px 0; }
+    .footer-bottom { background-color: #2a0000; text-align: center; padding: 20px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="LOGO.jpg" alt="UEP" style="height: 40px;"></div>
+    <nav>
+      <a href="FINAL_ACTIVITY_1.html">HOME</a>
+      <span class="nav-divider">|</span>
+      <a href="about.html">ABOUT</a>
+      <span class="nav-divider">|</span>
+      <a href="news.html">NEWS</a>
+      <span class="nav-divider">|</span>
+      <div class="dropdown">
+        <a href="course.html" class="active">COURSE ▼</a>
+        <div class="dropdown-content">
+          <a href="course.html" style="background: maroon; color: white !important; border-left-color: transparent;">View All Courses</a>
+          <a href="BSEDUC.html">Bachelor of Science in Education</a>
+          <a href="BSHM.html">Bachelor of Science in Hospitality Management</a>
+          <a href="BSCRIM.html">Bachelor of Science in Criminology</a>
+          <a href="BSAD.html">Bachelor of Science in Business Administration</a>
+          <a href="BSIT.html">Bachelor of Science in Information Technology</a>
+          <a href="BSMW.html">Bachelor of Science in Midwifery</a>
+          <a href="BSA.html">Bachelor of Science in Accountancy</a>
+          <a href="BAIS.html">Bachelor of Science in Accounting Information System</a>
+          <a href="BSCE.html">Bachelor of Science in Civil Engineering</a>
+        </div>
+      </div>
+      <span class="nav-divider">|</span>
+      <a href="contact.html">CONTACT US</a>
+      <a href="enroll.html" class="enroll-btn">ENROLL NOW</a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>ACADEMIC PROGRAMS</h1>
+    <p>Discover your future at the University of Eastern Pangasinan</p>
+  </section>
+
+  <section class="course-grid">
+    <a href="BSIT.html" class="course-card">
+      <img src="BST.jpg" alt="Bachelor Science In Information Technology" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Information Technology</h3>
+        <p>Master the design, development, and management of cutting-edge software and IT infrastructure to lead the digital transformation of the modern world.</p>
+      </div>
+    </a>
+    <a href="BSCRIM.html" class="course-card">
+      <img src="BSCRIM.jpg" alt="Bachelor Science In Criminology" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Criminology</h3>
+        <p>Develop the scientific expertise and tactical skills required for crime prevention, law enforcement, and the ethical delivery of criminal justice.</p>
+      </div>
+    </a>
+    <a href="BSEDUC.html" class="course-card">
+      <img src="EducImg.jpg" alt="Bachelor Science In Secondary Education" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Secondary Education</h3>
+        <p>Empower the next generation by mastering pedagogical techniques and fostering the compassion needed to excel as a professional educator.</p>
+      </div>
+    </a>
+    <a href="BAIS.html" class="course-card">
+      <img src="bsais copy.jpg" alt="Bachelor Science In Accounting Information System" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Accounting Information System</h3>
+        <p>Bridge the gap between finance and technology by mastering the management and analysis of complex digital financial systems.</p>
+      </div>
+    </a>
+    <a href="BSCE.html" class="course-card">
+      <img src="BSCE.jpg" alt="Bachelor Science In Civil Engineering" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Civil Engineering</h3>
+        <p>Design and build sustainable infrastructure for the future, focusing on structural integrity, urban planning, and environmental responsibility.</p>
+      </div>
+    </a>
+    <a href="BSA.html" class="course-card">
+      <img src="BSA.jpg" alt="Bachelor Science In Accountancy" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Accountancy</h3>
+        <p>Prepare for the CPA licensure examination through rigorous training in financial reporting, auditing, taxation, and professional ethics.</p>
+      </div>
+    </a>
+    <a href="BSMW.html" class="course-card">
+      <img src="BSMW.jpg" alt="Bachelor Science In Midwifery" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Midwifery</h3>
+        <p>Train as a compassionate healthcare professional dedicated to expert maternal care and promoting wellness within the community.</p>
+      </div>
+    </a>
+    <a href="BSAD.html" class="course-card">
+      <img src="BSAD.jpg" alt="Bachelor Science In Business Administration" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Business Administration</h3>
+        <p>Equip yourself with strategic management skills and entrepreneurial thinking to thrive in the competitive global corporate landscape.</p>
+      </div>
+    </a>
+    <a href="BSHM.html" class="course-card">
+      <img src="BSHM.jpg" alt="Bachelor Science In Hospitality Management" class="card-img">
+      <div class="card-content">
+        <h3>Bachelor Science In Hospitality Management</h3>
+        <p>Cultivate leadership and service excellence for a thriving career in the global hotel, restaurant, and tourism industries.</p>
+      </div>
+    </a>
+  </section>
+
+  <footer>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="FINAL_ACTIVITY_1.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Email: info@uepbinalonan.edu.ph</p>
+      <p>Binalonan, Pangasinan</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>&copy; 2026 University of Eastern Pangasinan</p>
+  </div>
+</body>
+</html>

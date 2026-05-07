@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details - UEP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* GLOBIS MASTER THEME */
+    body { font-family: 'Inter', sans-serif; background-color: maroon; color: white; }
+
+    /* HEADER */
+    header { background-color: #6b0000; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.4); position: sticky; top: 0; z-index: 1000; }
+    nav { 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; /* Adds perfect spacing between the links */
+    }
+    nav a { 
+      color: white !important;  /* The !important forces it to stay white */
+      margin: 0 15px; 
+      text-decoration: none; 
+      font-size: 13px; 
+      font-weight: 600; 
+      text-transform: uppercase; 
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #ffd0d0; }
+    .enroll-btn { 
+      background-color: white !important; 
+      color: maroon !important; 
+      padding: 10px 25px; 
+      border-radius: 30px; 
+      font-weight: 700; 
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .enroll-btn:hover {
+      background-color: #f5f5f5 !important;
+      transform: translateY(-2px);
+    }
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content { display: none; position: absolute; background-color: white; min-width: 300px; box-shadow: 0px 10px 30px rgba(0,0,0,0.3); z-index: 10000; top: 100%; left: 0; border-radius: 10px; padding: 10px; padding-top: 8px; }
+    .dropdown-content a { color: #333 !important; padding: 12px 18px; text-decoration: none; display: block; margin-bottom: 5px; border-radius: 6px; font-size: 13px; font-weight: 500; transition: all 0.3s ease; background-color: #f8f9fa; border-left: 4px solid transparent; }
+    .dropdown-content a:last-child { margin-bottom: 0; }
+    .dropdown-content a:hover { background-color: #f1f1f1; color: maroon !important; border-left: 4px solid maroon; transform: translateX(5px); }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    /* --- GLOBIS COURSE HERO --- */
+    .course-hero {
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      /* CHANGE THE URL BELOW FOR EACH COURSE */
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('course-banner.jpg');
+    }
+    .course-hero h1 { font-size: 3.5em; font-weight: 700; max-width: 900px; margin: 0; }
+
+    /* --- CONTENT LAYOUT --- */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr; /* Removed sidebar space since you aren't using it in these files */
+      gap: 60px;
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .main-text h2 { color: white; font-size: 2.2em; margin-bottom: 25px; position: relative;}
+    .main-text h2::after { content: ""; display: block; width: 60px; height: 4px; background: white; margin-top: 10px; }
+    .main-text p { line-height: 1.8; color: #f1f1f1; font-size: 1.1em; margin-bottom: 30px; }
+    
+    /* SIDEBAR CARD */
+    .sidebar-card {
+      background-color: #f8f9fa;
+      padding: 40px;
+      border-radius: 15px;
+      height: fit-content;
+    }
+    .sidebar-card h3 { color: #111; margin-top: 0; border-bottom: 2px solid #ddd; padding-bottom: 15px; }
+    .info-group { margin-bottom: 25px; }
+    .info-group label { display: block; font-weight: 700; color: maroon; font-size: 0.9em; text-transform: uppercase; margin-bottom: 5px; }
+    .info-group span { color: #333; font-size: 1.1em; }
+
+    /* FOOTER */
+    footer { 
+      background-color: #3d0000; 
+      color: #ddd; 
+      padding: 60px 5%; 
+      display: flex; 
+      justify-content: space-around; 
+      margin-top: 100px; 
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><img src="LOGO.jpg" alt="UEP" style="height: 40px;"></div>
+    <nav>
+      <a href="FINAL_ACTIVITY_1.html">HOME</a>
+      <div class="dropdown">
+        <a href="course.html">COURSE ▼</a>
+        <div class="dropdown-content">
+          <a href="course.html" style="background: maroon; color: white !important;">View All Courses</a>
+          <a href="BSEDUC.html">Bachelor of Science in Secondary Education</a>
+          <a href="BSHM.html">Bachelor of Science in Hospitality Management</a>
+          <a href="BSCRIM.html">Bachelor of Science in Criminology</a>
+          <a href="BSAD.html">Bachelor of Science in Business Administration</a>
+          <a href="BSIT.html">Bachelor of Science in Information Technology</a>
+          <a href="BSMW.html">Bachelor of Science in Midwifery</a>
+          <a href="BSA.html">Bachelor of Science in Accountancy</a>
+          <a href="BAIS.html">Bachelor of Science in Accounting Information System</a>
+          <a href="BSCE.html">Bachelor of Science in Civil Engineering</a>
+          </div>
+      </div>
+      <a href="contact.html">CONTACT</a>
+      <a href="enroll.html" class="enroll-btn">ENROLL NOW</a>
+    </nav>
+  </header>
+
+  <section class="course-hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('BSCRIM2.jpg');">
+    <h1>Bachelor of Science in in Criminology</h1>
+  </section>
+
+  <div class="container">
+    <div class="main-text">
+      <h2>About BS in Criminology</h2>
+      <p>The field of Criminology is the study of crime and the various agencies of justice, including how they operate and respond to crime, offenders, and victims. In line with this, the Criminology Program is committed to providing the community with professionally competent and morally upright graduates who are capable of delivering efficient and effective services in crime prevention, crime detection and investigation, law enforcement, and the custody and rehabilitation of offenders, among other related functions.
+The College of Criminology aims to:
+Foster the values of leadership, integrity, camaraderie, accountability, and responsibility in serving fellowmen, the community, and the country;
+Elevate the level of patriotism and commitment to public service for the people, the community, and the nation;
+Provide scientific knowledge and technical skills necessary to investigate, analyze, and preserve physical evidence related to the commission of crimes, as well as to properly identify and present such evidence in court;
+Enhance understanding of constitutional and human rights, enabling students to become law-abiding citizens who exemplify integrity and trustworthiness; and
+Apply the most recent research and developments in the fields of law enforcement, criminal investigation and detection, criminalistics, criminal justice, and correctional administration.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 University of Eastern Pangasinan</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enroll Now - University of Eastern Pangasinan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: maroon; color: white; }
+
+    header { background-color: #6b0000; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.4); position: sticky; top: 0; z-index: 1000; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.3s; }
+    nav a:hover { color: #ffd0d0; }
+    .nav-divider { color: rgba(255,255,255,0.4); margin: 0 5px; }
+    .enroll-btn { background-color: white !important; color: maroon !important; padding: 10px 25px; border-radius: 30px; font-weight: 700; text-decoration: none; margin-left: 10px; transition: transform 0.2s; }
+    .enroll-btn:hover { transform: translateY(-2px); }
+
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-content { display: none; position: absolute; background-color: white; min-width: 300px; box-shadow: 0px 10px 30px rgba(0,0,0,0.3); z-index: 10000; top: 100%; left: 0; border-radius: 10px; padding: 10px; padding-top: 8px; }
+    .dropdown-content a { color: #333 !important; padding: 12px 18px; text-decoration: none; display: block; margin-bottom: 5px; border-radius: 6px; font-size: 13px; font-weight: 500; transition: all 0.3s ease; background-color: #f8f9fa; border-left: 4px solid transparent; }
+    .dropdown-content a:last-child { margin-bottom: 0; }
+    .dropdown-content a:hover { background-color: #f1f1f1; color: maroon !important; border-left: 4px solid maroon; transform: translateX(5px); }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .form-hero { background-color: #6b0000; color: white; text-align: center; padding: 70px 20px; }
+    .form-hero h1 { font-size: 2.8em; margin-bottom: 10px; letter-spacing: -1px; }
+    .form-hero p { color: rgba(255,255,255,0.75); font-size: 1.1em; }
+
+    .enroll-container { max-width: 900px; margin: 50px auto; padding: 0 20px 60px 20px; }
+
+    .enroll-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 50px; border-radius: 16px; }
+
+    .form-section-title { color: white; font-size: 1.1em; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 12px; margin-bottom: 28px; margin-top: 35px; text-transform: uppercase; letter-spacing: 1px; }
+    .form-section-title:first-child { margin-top: 0; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.8em; margin-bottom: 8px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .form-group input, .form-group select {
+      width: 100%; padding: 14px 16px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-family: 'Inter', sans-serif; font-size: 14px;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,0.4); }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.12); }
+
+    /* Fix select option text color for visibility */
+    .form-group select option { background-color: #6b0000; color: white; }
+
+    .submit-btn { width: 100%; background: white; color: maroon; border: none; padding: 18px; border-radius: 30px; font-size: 1.05em; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 30px; }
+    .submit-btn:hover { background: #f0f0f0; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+
+    @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .enroll-card { padding: 30px 20px; } }
+
+    footer { background-color: #3d0000; color: #ddd; text-align: center; padding: 30px; font-size: 13px; }
+    .footer-bottom { background-color: #2a0000; text-align: center; padding: 20px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="LOGO.jpg" alt="UEP" style="height: 40px;"></div>
+    <nav>
+      <a href="FINAL_ACTIVITY_1.html">HOME</a>
+      <span class="nav-divider">|</span>
+      <a href="about.html">ABOUT</a>
+      <span class="nav-divider">|</span>
+      <a href="news.html">NEWS</a>
+      <span class="nav-divider">|</span>
+      <div class="dropdown">
+        <a href="course.html">COURSE ▼</a>
+        <div class="dropdown-content">
+          <a href="course.html" style="background: maroon; color: white !important; border-left-color: transparent;">View All Courses</a>
+          <a href="BSEDUC.html">Bachelor of Science in Education</a>
+          <a href="BSHM.html">Bachelor of Science in Hospitality Management</a>
+          <a href="BSCRIM.html">Bachelor of Science in Criminology</a>
+          <a href="BSAD.html">Bachelor of Science in Business Administration</a>
+          <a href="BSIT.html">Bachelor of Science in Information Technology</a>
+          <a href="BSMW.html">Bachelor of Science in Midwifery</a>
+          <a href="BSA.html">Bachelor of Science in Accountancy</a>
+          <a href="BAIS.html">Bachelor of Science in Accounting Information System</a>
+          <a href="BSCE.html">Bachelor of Science in Civil Engineering</a>
+        </div>
+      </div>
+      <span class="nav-divider">|</span>
+      <a href="contact.html">CONTACT US</a>
+      <a href="enroll.html" class="enroll-btn">ENROLL NOW</a>
+    </nav>
+  </header>
+
+  <section class="form-hero">
+    <h1>ADMISSION & ENROLLMENT</h1>
+    <p>Complete the form below to apply for the Academic Year 2026-2027.</p>
+  </section>
+
+  <section class="enroll-container">
+    <div class="enroll-card">
+      <form>
+        <div class="form-section-title">Personal Information</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Last Name" required>
+          </div>
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="First Name" required>
+          </div>
+          <div class="form-group">
+            <label>Middle Name</label>
+            <input type="text" placeholder="Middle Name">
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-group">
+            <label>Birthdate</label>
+            <input type="date" required>
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select required>
+              <option value="" disabled selected>Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="09XX-XXX-XXXX" required maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+        <div class="form-section-title">Academic Selection</div>
+
+        <div class="form-grid" style="grid-template-columns: 1.5fr 1fr;">
+          <div class="form-group">
+            <label>Intended Course</label>
+            <select required>
+              <option value="" disabled selected>Select a Program</option>
+              <option value="BSIT">BS Information Technology</option>
+              <option value="BSCRIM">BS Criminology</option>
+              <option value="BSEDUC">Bachelor of Secondary Education</option>
+              <option value="BSHM">BS Hospitality Management</option>
+              <option value="BSAD">BS Business Administration</option>
+              <option value="BSA">BS Accountancy</option>
+              <option value="BAIS">BS Accounting Information System</option>
+              <option value="BSMW">BS Midwifery</option>
+              <option value="BSCE">BS Civil Engineering</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year Level</label>
+            <select required>
+              <option value="" disabled selected>Select Year</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">SUBMIT ENROLLMENT FORM</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 University of Eastern Pangasinan | Binalonan, Pangasinan</p>
+  </div>
+</body>
+<script>
+    // Find the form on the page
+    const enrollForm = document.querySelector('.enroll-card form');
+
+    enrollForm.addEventListener('submit', function(event) {
+      // 1. Prevent the page from refreshing
+      event.preventDefault(); 
+      
+      // 2. Show the confirmation pop-up
+      alert("Application Submitted Successfully! Please check your email in the next 24-48 hours for your admission status and next steps.");
+      
+      // 3. Clear all the input boxes
+      enrollForm.reset(); 
+      
+      // Optional: Scroll the user back to the top of the page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</html>
